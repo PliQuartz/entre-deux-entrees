@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 232" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="back" x2="0" y2="1">
+    <stop stop-color="#0a1b21"/><stop offset="1" stop-color="#27434a"/>
+  </linearGradient>
+  <linearGradient id="floor" x2="0" y2="1">
+    <stop stop-color="#544439"/><stop offset="1" stop-color="#956545"/>
+  </linearGradient>
+  <linearGradient id="fold">
+    <stop stop-color="#2f141a"/><stop offset=".43" stop-color="#782624"/><stop offset=".75" stop-color="#ac3a2b"/><stop offset="1" stop-color="#561e21"/>
+  </linearGradient>
+  <radialGradient id="spot"><stop stop-color="#ffd486" stop-opacity=".28"/><stop offset="1" stop-color="#ffd486" stop-opacity="0"/></radialGradient>
+  <pattern id="bulbs" width="20" height="8" patternUnits="userSpaceOnUse">
+    <circle cx="10" cy="4" r="1.7" fill="#efbc67"/>
+  </pattern>
+  <g id="legs">
+    <path d="M0 0h137Q80 69 54 133L90 215 0 219Z" fill="#42181c"/>
+    <path d="M41 132Q87 72 118 0H83Q76 64 41 132M54 131Q98 76 140 0H114Q82 81 54 131" fill="url(#fold)"/>
+    <path d="M0 0h90Q71 85 39 135L72 215H0Z" fill="url(#fold)"/>
+    <path d="M0 0h56Q54 60 24 134L37 217H0Z" fill="url(#fold)"/>
+    <path d="M0 0h26Q27 74 8 137L0 215Z" fill="url(#fold)"/>
+    <path d="M2 132q21 6 55-6l-2 7q-18 9-53 5z" fill="#bd8243"/>
+    <path d="M52 132Q39 170 15 175" stroke="#ffcc77" stroke-width="2" fill="none"/>
+    <path d="m11 185 3-15 8 12Z" fill="#d7a85d"/>
+    <path d="m30 143 18 70-13 2zM51 142l22 71h-8Z" fill="#46141a"/>
+  </g>
+</defs>
+<path fill="url(#back)" d="M0 0h640v232H0z"/>
+<path d="m201 5-130 170h190L231 5m178 0-30 170h190L439 5" fill="#ffe2a6" opacity=".045"/>
+<path fill="url(#floor)" d="M0 169h640v55H0z"/>
+<g stroke="#342721" opacity=".62">
+  <path d="M0 170h640M0 178h640M0 189h640M0 202h640"/>
+  <path d="m167 169-75 51m119-51-49 51m101-51-24 51m81-51v51m57-51 24 51m28-51 49 51m-5-51 75 51"/>
+</g>
+<ellipse cx="158" cy="176" rx="133" ry="17" fill="url(#spot)"/>
+<ellipse cx="482" cy="176" rx="133" ry="17" fill="url(#spot)"/>
+<use href="#legs"/><use href="#legs" transform="translate(640 0) scale(-1 1)"/>
+<path fill="#4c171c" d="M0 0h640v16q-97 28-191 1-130 23-258 0Q94 44 0 16Z"/>
+<path fill="#8c3026" d="M0 0h640v8q-94 29-191 1-130 26-258 0Q94 37 0 8Z"/>
+<path d="M0 13q94 29 191 1 128 26 258 0 95 28 191-1" stroke="#d38e45" fill="none" stroke-width="2"/>
+<path d="M0 217h640v15H0z" fill="#112427"/>
+<path d="M0 216h640v8H0z" fill="url(#bulbs)"/>
+</svg>

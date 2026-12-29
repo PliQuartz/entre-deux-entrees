@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Entre deux entrées · PliQuartz</title>
+<meta name="description" content="Calculez le nombre d’accessoires identiques à préparer et suivez leurs passages entre les coulisses. Une feuille de régie hors ligne.">
+<link rel="icon" href="rideau.svg" type="image/svg+xml">
+<link rel="stylesheet" href="theatre.css">
+<script defer src="plateau.js"></script>
+<script defer src="conduite.js"></script>
+<script defer src="regie.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M2 18V5h7l2 3h9v3M2 19l3-8h17l-3 8z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-new" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10q7 0 7 8v1"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 4 6 6-6 6m5-6H10q-7 0-7 8v1"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5L9 20l-6 1zM13 6l5 5M5 15l4 4"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 12h6m-6 4h6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M10 2h4m-2 6v5l3 2m3-9 2-2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6q-1.5.8-1.5 2M12 17v.1"/></symbol>
+</svg>
+<a href="#entries" class="skip" data-en="Go to cues">Aller aux entrées</a>
+<header class="mast">
+  <div class="wrap">
+    <div class="brand">
+      <img width="52" height="52" src="rideau.svg" alt="">
+      <div><span class="stamp" data-en="PliQuartz · Props">PliQuartz · Accessoires</span>
+      <h1 data-en="Between entrances">Entre deux entrées</h1></div>
+    </div>
+    <nav>
+      <button id="new"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg><span data-en="New">Nouveau</span></button>
+      <button id="open"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg><span data-en="Open">Ouvrir</span></button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <button id="save"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span data-en="Save">Enregistrer</span></button>
+      <button class="square" id="help"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button>
+      <button id="language" lang="en" aria-label="English">EN</button>
+    </nav>
+  </div>
+</header>
+<noscript>Activez JavaScript. / Please enable JavaScript.</noscript>
+<main class="wrap">
+  <div id="notice" role="status" hidden></div>
+  <div id="work">
+    <div class="titlebar">
+      <div class="identity">
+        <button id="examples"><span id="exampleName"></span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+        <h2><button id="settings"><bdi id="name"></bdi><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button></h2>
+      </div>
+      <div class="ops">
+        <button class="square" id="undo"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button>
+        <button class="square" id="redo"><svg class="icon" aria-hidden="true"><use href="#i-redo"/></svg></button>
+        <button class="btn ink" id="sheet"><svg class="icon" aria-hidden="true"><use href="#i-sheet"/></svg><span data-en="Run sheet">Feuille de régie</span></button>
+      </div>
+    </div>
+    <div class="desk">
+      <section class="board" aria-labelledby="minimum">
+        <div class="result">
+          <div id="total" aria-hidden="true"></div>
+          <div class="resultText">
+            <h2 id="minimum"></h2>
+            <p id="numbers"></p>
+            <p id="preset"></p>
+          </div>
+          <button id="why" class="text" data-en="Why?">Pourquoi ?</button>
+        </div>
+        <div id="scene" class="scene" aria-hidden="true">
+          <img alt="" class="decor" src="decor.svg">
+          <div class="corridor">
+            <span class="wing" id="garden"></span>
+            <svg viewBox="0 0 200 54" preserveAspectRatio="none" aria-hidden="true">
+              <path class="thread" d="M9 42V16H191V42"/>
+              <path class="dir" d="M181 32l10 10 10-10"/>
+              <path class="crossmark" d="M89 5l22 22m-22 0 22-22"/>
+            </svg>
+            <span class="wing" id="court"></span>
+          </div>
+          <div class="tokens">
+            <div id="leftMark"></div>
+            <span id="trackLabel"></span>
+            <div id="rightMark"></div>
+          </div>
+          <div class="audience" data-en="Audience view">Vue de la salle</div>
+        </div>
+        <div class="focus" id="focusArea">
+          <div class="step">
+            <button class="square" id="prev"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+            <h3 id="step"></h3>
+            <button class="square" id="next"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+          <div id="detail"></div>
+        </div>
+      </section>
+      <div class="paper">
+        <section class="controls" aria-labelledby="conditions">
+          <h2 id="conditions" class="sr" data-en="Backstage conditions">Conditions en coulisses</h2>
+          <button id="delays"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="rates"></span><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button>
+          <div class="gate">
+            <button id="pass" type="button" role="switch" aria-checked="true">
+              <span class="toggle" aria-hidden="true"></span>
+              <span id="passLabel"></span>
+            </button>
+            <div class="estimate"><strong id="mini"></strong><span id="alt"></span></div>
+          </div>
+          <p class="parallel" id="busy" hidden></p>
+        </section>
+        <section class="cues" aria-labelledby="entries">
+          <div class="cuehead">
+            <h2 id="entries" tabindex="-1"><span data-en="Cues">Entrées</span> <small id="n"></small></h2>
+            <button class="btn red" id="add"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg><span data-en="Add cue">Ajouter</span></button>
+          </div>
+          <div class="cueGrid labels" aria-hidden="true">
+            <span data-en="No.">N°</span><span data-en="Cue">Repère</span>
+            <span data-en="On">Entrée</span><span data-en="Off">Sortie</span><span></span>
+          </div>
+          <ol id="list"></ol>
+          <div id="empty" hidden></div>
+          <p class="hint" id="hint"></p>
+          <button class="text" id="paste" data-en="Paste from a spreadsheet">Coller depuis un tableur</button>
+        </section>
+      </div>
+    </div>
+    <p class="caution" data-en="One prop type at a time. Check the timing and crew in rehearsal. No automatic saving.">Un seul type d’objet à la fois. Temps et équipe à vérifier en répétition. Aucune sauvegarde automatique.</p>
+    <p class="source"><a href="https://github.com/PliQuartz/entre-deux-entrees" target="_blank" rel="noopener noreferrer" data-en="Guide and source on GitHub">Notice et code sur GitHub</a> · <a href="https://github.com/PliQuartz/entre-deux-entrees/releases/download/v1.0.0/entre-deux-entrees-1.0.0.zip" target="_blank" rel="noopener noreferrer" data-en="Offline ZIP 1.0.0">ZIP hors ligne 1.0.0</a></p>
+  </div>
+  <div id="toolbar" class="toolbar" hidden>
+    <button id="back" class="text"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg><span data-en="Back to plan">Retour au plan</span></button>
+    <button id="txt" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span data-en="Download TXT">Télécharger le TXT</span></button>
+    <button id="print" class="btn ink" data-en="Print">Imprimer</button>
+  </div>
+  <article id="report" tabindex="-1" hidden></article>
+</main>
+<div id="live" class="sr" role="status" aria-atomic="true"></div>
+<dialog id="modal" aria-labelledby="boxTitle">
+  <div class="dialogHead">
+    <h2 id="boxTitle" tabindex="-1"></h2>
+    <button id="close" class="square"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <form id="form" novalidate autocomplete="off">
+    <div id="body"></div>
+    <div id="error" role="alert" hidden></div>
+    <div id="actions"></div>
+  </form>
+</dialog>
+</body>
+</html>
