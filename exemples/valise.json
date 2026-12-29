@@ -1,0 +1,37 @@
+{
+  "format": "entre-deux-entrees/1",
+  "name": "Valise bleue",
+  "reset": 5,
+  "cross": 18,
+  "closed": false,
+  "cues": [
+    {
+      "name": "Le guichet",
+      "at": 12,
+      "from": "J",
+      "off": 42,
+      "to": "C"
+    },
+    {
+      "name": "Quai trois",
+      "at": 65,
+      "from": "J",
+      "off": 84,
+      "to": "J"
+    },
+    {
+      "name": "Le départ",
+      "at": 100,
+      "from": "J",
+      "off": 124,
+      "to": "C"
+    },
+    {
+      "name": "Les adieux",
+      "at": 139,
+      "from": "C",
+      "off": 155,
+      "to": "C"
+    }
+  ]
+}

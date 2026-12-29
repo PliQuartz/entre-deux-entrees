@@ -1,0 +1,65 @@
+{
+  "format": "entre-deux-entrees/1",
+  "name": "Lanterne de papier",
+  "reset": 5,
+  "cross": 18,
+  "closed": false,
+  "cues": [
+    {
+      "name": "La veille",
+      "at": 10,
+      "from": "J",
+      "off": 30,
+      "to": "J"
+    },
+    {
+      "name": "Le marché",
+      "at": 20,
+      "from": "C",
+      "off": 42,
+      "to": "J"
+    },
+    {
+      "name": "Les étals",
+      "at": 50,
+      "from": "J",
+      "off": 82,
+      "to": "C"
+    },
+    {
+      "name": "La barque",
+      "at": 53,
+      "from": "C",
+      "off": 78,
+      "to": "C"
+    },
+    {
+      "name": "Le pont",
+      "at": 101,
+      "from": "J",
+      "off": 120,
+      "to": "C"
+    },
+    {
+      "name": "La digue",
+      "at": 109,
+      "from": "C",
+      "off": 149,
+      "to": "J"
+    },
+    {
+      "name": "Les lucioles",
+      "at": 145,
+      "from": "J",
+      "off": 181,
+      "to": "C"
+    },
+    {
+      "name": "Le matin",
+      "at": 155,
+      "from": "J",
+      "off": 184,
+      "to": "J"
+    }
+  ]
+}

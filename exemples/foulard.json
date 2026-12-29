@@ -1,0 +1,30 @@
+{
+  "format": "entre-deux-entrees/1",
+  "name": "Foulard",
+  "reset": 2,
+  "cross": 5,
+  "closed": true,
+  "cues": [
+    {
+      "name": "Écho",
+      "at": 18,
+      "from": "C",
+      "off": 24,
+      "to": "C"
+    },
+    {
+      "name": "Conseil",
+      "at": 1,
+      "from": "J",
+      "off": 11,
+      "to": "J"
+    },
+    {
+      "name": "Danse",
+      "at": 13,
+      "from": "J",
+      "off": 16,
+      "to": "C"
+    }
+  ]
+}
